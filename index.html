@@ -1,0 +1,1647 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shivam Molders — FRP Products Manufacturer, Gwalior</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --blue: #1a3a6e;
+    --accent: #e8a020;
+    --gold: #f0b840;
+    --light: #f5f0e8;
+    --white: #ffffff;
+    --gray: #8a9ab5;
+    --glass: rgba(255,255,255,0.06);
+    --border: rgba(232,160,32,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .nav-logo-text span { color: var(--accent); font-size: 0.7rem; font-family: 'Outfit', sans-serif; font-weight: 400; display: block; letter-spacing: 2px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--navy) !important;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 700 !important;
+    color: var(--navy) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,160,32,0.4) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,58,110,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(232,160,32,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%);
+  }
+
+  /* Geometric lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,32,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,32,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1.hero-title em { color: var(--accent); font-style: normal; }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,160,32,0.35); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--glass); border-color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    right: 5%;
+    bottom: 12%;
+    display: flex;
+    gap: 32px;
+    z-index: 2;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 20px 24px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Floating card */
+  .hero-card {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 360px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    padding: 28px;
+    z-index: 2;
+    animation: floatIn 0.8s 0.3s ease both;
+  }
+
+  @keyframes floatIn { from{opacity:0;transform:translateY(-40%) translateX(30px)} to{opacity:1;transform:translateY(-50%) translateX(0)} }
+
+  .hero-card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .product-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: rgba(232,160,32,0.1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    color: var(--light);
+  }
+
+  .hero-card-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(232,160,32,0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+  .contact-pill-icon { font-size: 1rem; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION COMMON ── */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 5%;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: linear-gradient(180deg, var(--navy) 0%, var(--deep) 100%); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    height: 400px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 200px;
+    height: 200px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 3px solid var(--navy);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .about-badge-float {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(232,160,32,0.3);
+  }
+  .about-badge-float strong { font-size: 1.6rem; display: block; font-family: 'Playfair Display', serif; }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .about-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .about-feat-icon {
+    width: 36px; height: 36px;
+    background: rgba(232,160,32,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .about-feat-text strong { font-size: 0.85rem; display: block; margin-bottom: 2px; }
+  .about-feat-text span { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--deep); }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border-color: var(--accent);
+  }
+
+  .product-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--accent);
+  }
+
+  .product-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card-body { padding: 20px; }
+
+  .product-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .product-card p {
+    font-size: 0.83rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .enquire-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .enquire-btn:hover { gap: 10px; }
+
+  /* ── WHY US ── */
+  .why { background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 100%); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .why-card {
+    padding: 32px 24px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .why-card:hover { background: rgba(232,160,32,0.07); transform: translateY(-4px); }
+
+  .why-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .why-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  .process { background: var(--navy); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--accent), var(--border), transparent);
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--deep);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .process-step:hover .step-num {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  .process-step h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+  .process-step p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--deep); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 16px;
+    margin-top: 50px;
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 240px;
+    display: block;
+    transition: transform 0.5s;
+    filter: brightness(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,22,40,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── ENQUIRY / CONTACT ── */
+  .contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.3s;
+  }
+  .info-card:hover { border-color: var(--accent); }
+
+  .info-icon {
+    width: 44px; height: 44px;
+    background: rgba(232,160,32,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .info-card-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 4px; }
+  .info-card-value { font-size: 0.9rem; color: var(--light); line-height: 1.5; }
+  .info-card-value a { color: var(--light); text-decoration: none; }
+  .info-card-value a:hover { color: var(--accent); }
+
+  /* FORM */
+  .enquiry-form {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .form-sub { font-size: 0.85rem; color: var(--gray); margin-bottom: 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    background: rgba(232,160,32,0.05);
+  }
+  select option { background: var(--deep); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,160,32,0.3); }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 100%); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .testi-card {
+    padding: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+
+  .stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.88rem; color: var(--light); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 700; font-size: 0.88rem; }
+  .testi-location { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── MAP ── */
+  .map-section { background: var(--deep); }
+
+  .map-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 380px;
+    margin-top: 40px;
+  }
+
+  .map-wrap iframe { width: 100%; height: 100%; display: block; border: none; filter: grayscale(0.3) invert(0.05); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050e1c;
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-brand p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; margin: 16px 0 24px; max-width: 260px; }
+
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .social-link:hover { background: rgba(232,160,32,0.12); border-color: var(--accent); }
+
+  .footer-col h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 0.85rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE HAMBURGER ── */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    overflow: hidden;
+    padding: 10px 0;
+  }
+  .ticker {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    padding: 0 40px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-item::before { content: '✦ '; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-card { display: none; }
+    .hero-stats { position: static; margin-top: 48px; display: flex; flex-wrap: wrap; }
+    .hero-content { max-width: 100%; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(3, 1fr); }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 12px; }
+    .stat { padding: 14px 16px; }
+    .about-img-accent { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">SM</div>
+    <div class="nav-logo-text">
+      Shivam Molders
+      <span>FRP Products Manufacturer</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:72px;">
+  <div class="ticker">
+    <span class="ticker-item">FRP Products Manufacturing</span>
+    <span class="ticker-item">Fibre Sheets & Panels</span>
+    <span class="ticker-item">Door Frames & Dooms</span>
+    <span class="ticker-item">Dust Bins & Storage</span>
+    <span class="ticker-item">Cooling Tower Moulding</span>
+    <span class="ticker-item">Custom FRP Solutions</span>
+    <span class="ticker-item">Lainging Work</span>
+    <span class="ticker-item">Gwalior, Madhya Pradesh</span>
+    <span class="ticker-item">FRP Products Manufacturing</span>
+    <span class="ticker-item">Fibre Sheets & Panels</span>
+    <span class="ticker-item">Door Frames & Dooms</span>
+    <span class="ticker-item">Dust Bins & Storage</span>
+    <span class="ticker-item">Cooling Tower Moulding</span>
+    <span class="ticker-item">Custom FRP Solutions</span>
+    <span class="ticker-item">Lainging Work</span>
+    <span class="ticker-item">Gwalior, Madhya Pradesh</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Gwalior's Trusted FRP Manufacturer</div>
+    <h1 class="hero-title">
+      Crafting <em>Precision</em><br/>FRP Products<br/>Since Decades
+    </h1>
+    <p class="hero-sub">
+      Shivam Molders specialises in high-quality Fibre Reinforced Plastic (FRP) products — from structural mouldings and cooling tower components to custom fibre solutions for every industrial and commercial need.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">📋 Request a Quote</a>
+      <a href="#products" class="btn-secondary">🔍 View Products</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Info Card -->
+  <div class="hero-card">
+    <div class="hero-card-title">Our Product Range</div>
+    <div class="product-chips">
+      <span class="chip">Fibre Sheets</span>
+      <span class="chip">Door Frames</span>
+      <span class="chip">Dust Bins</span>
+      <span class="chip">Cooling Towers</span>
+      <span class="chip">FRP Moulding</span>
+      <span class="chip">Lainging Work</span>
+      <span class="chip">Custom FRP</span>
+    </div>
+    <div class="hero-card-divider"></div>
+    <div class="contact-pill">
+      <span class="contact-pill-icon">📞</span>
+      <div>
+        <div style="font-size:0.72rem;color:var(--gray);margin-bottom:2px;">Call Us</div>
+        <div style="font-weight:600;">+91 9827257365</div>
+      </div>
+    </div>
+    <div class="contact-pill">
+      <span class="contact-pill-icon">📍</span>
+      <div>
+        <div style="font-size:0.72rem;color:var(--gray);margin-bottom:2px;">Location</div>
+        <div style="font-weight:600;">Maharajpura, Gwalior</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-badge-float">
+          <strong>MP</strong>
+          Gwalior's<br/>No.1 FRP Unit
+        </div>
+        <!-- Product image placeholder using CSS art -->
+        <div style="width:100%;height:400px;border-radius:20px;background:linear-gradient(135deg,#0d1f3c,#1a3a6e);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(232,160,32,0.1),transparent 60%)"></div>
+          <div style="text-align:center;z-index:1;">
+            <div style="font-size:5rem;margin-bottom:12px;">🏭</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--accent)">Manufacturing Unit</div>
+            <div style="font-size:0.8rem;color:var(--gray);margin-top:6px;">Gwalior, Madhya Pradesh</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:-24px;right:-24px;width:160px;height:160px;border-radius:16px;border:3px solid var(--navy);box-shadow:0 20px 60px rgba(0,0,0,0.5);background:linear-gradient(135deg,#1a3a6e,#0a1628);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:2;">
+          <div style="font-size:2.5rem;">⚙️</div>
+          <div style="font-size:0.75rem;color:var(--accent);font-weight:700;text-align:center;padding:0 12px;">ISO Quality Process</div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Shivam Molders — <em style="color:var(--accent);font-style:normal;">Excellence</em> in FRP</h2>
+        <p class="section-sub">
+          Founded and managed by <strong style="color:var(--white)">Suresh Singh Pal</strong>, Shivam Molders is Gwalior's trusted fibre moulding manufacturer. We specialise in all kinds of FRP (Fibre Reinforced Plastic) products — delivering quality, durability, and precision to clients across Madhya Pradesh.
+        </p>
+        <p class="section-sub" style="margin-top:16px;">
+          Located at Bhind Road, Maharajpura Town/City, Gwalior, our facility is equipped to handle bulk manufacturing, custom orders, and rapid-turnaround projects.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon">🏗️</div>
+            <div class="about-feat-text">
+              <strong>Bulk Manufacturing</strong>
+              <span>Handle large-scale industrial orders</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🎨</div>
+            <div class="about-feat-text">
+              <strong>Custom Moulding</strong>
+              <span>Tailored to your specifications</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">⚡</div>
+            <div class="about-feat-text">
+              <strong>Fast Delivery</strong>
+              <span>Pan-India dispatch available</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">✅</div>
+            <div class="about-feat-text">
+              <strong>Quality Check</strong>
+              <span>Every product tested before dispatch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="products-header reveal">
+      <div>
+        <div class="section-label">What We Make</div>
+        <h2 class="section-title">Our Product Catalogue</h2>
+      </div>
+      <a href="#contact" class="btn-secondary" style="white-space:nowrap;">Request Custom Order →</a>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#1a3a6e,#0d2a55);">
+          <span>🚪</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Structural</div>
+          <h3>Door Frames & Dooms</h3>
+          <p>High-strength FRP door frames and doom panels for residential, commercial, and industrial applications. Corrosion-resistant and long-lasting.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">Custom sizes available</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" style="transition-delay:0.1s">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#1a4a2e,#0d2a1a);">
+          <span>🗑️</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Utilities</div>
+          <h3>Fibre Dust Bins</h3>
+          <p>Robust FRP dust bins in various sizes for municipal, commercial, and industrial use. Weather-proof, easy to clean, and UV stabilised.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">Bulk orders welcome</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" style="transition-delay:0.2s">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#2a1a4e,#1a0a3a);">
+          <span>🏭</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Industrial</div>
+          <h3>Cooling Tower Moulding</h3>
+          <p>Precision-engineered FRP cooling tower components for industrial plants. Heat-resistant, lightweight, and designed for long service life.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">Industrial grade</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" style="transition-delay:0.05s">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#3a2a1a,#2a1a0a);">
+          <span>📋</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Sheets</div>
+          <h3>FRP Sheets & Panels</h3>
+          <p>Flat and corrugated FRP sheets for roofing, cladding, and structural panels. Available in multiple grades, thicknesses, and finishes.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">Various thicknesses</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" style="transition-delay:0.15s">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#1a3a3a,#0a2a2a);">
+          <span>⭕</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Custom Moulding</div>
+          <h3>Circular & Ring Moulds</h3>
+          <p>Custom-shaped FRP ring and circular moulds for pipes, tanks, and architectural elements. Manufactured to precise dimensions.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">Made to order</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" style="transition-delay:0.25s">
+        <div class="product-card-img" style="background:linear-gradient(135deg,#3a1a1a,#2a0a0a);">
+          <span>🔩</span>
+        </div>
+        <div class="product-card-body">
+          <div class="product-tag">Finishing</div>
+          <h3>Lainging & Finishing Work</h3>
+          <p>Professional fibre lainging (lining) and finishing services for tanks, vessels, ducts, and structural surfaces requiring protective coating.</p>
+          <div class="product-card-footer">
+            <span style="font-size:0.75rem;color:var(--gray);">On-site available</span>
+            <a href="#contact" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Built on Trust,<br/>Driven by Quality</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🏆</span>
+        <h3>Proven Expertise</h3>
+        <p>Years of experience manufacturing FRP products for diverse industries across Madhya Pradesh and beyond.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.1s">
+        <span class="why-icon">⚙️</span>
+        <h3>Custom Solutions</h3>
+        <p>From standard catalogues to fully bespoke moulds — we engineer solutions around your exact requirements.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.2s">
+        <span class="why-icon">💰</span>
+        <h3>Competitive Pricing</h3>
+        <p>Direct manufacturer pricing. No middlemen — you get factory-direct rates with guaranteed quality standards.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.3s">
+        <span class="why-icon">🚚</span>
+        <h3>Pan-India Dispatch</h3>
+        <p>Timely delivery across all major cities and towns via our reliable logistics network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title">From Enquiry to<br/>Your Doorstep</h2>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <h4>Enquiry</h4>
+        <p>Share your product requirement or drawing with our team</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <h4>Consultation</h4>
+        <p>Our experts analyse specs and suggest optimal FRP solutions</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <h4>Quotation</h4>
+        <p>Receive detailed pricing with timelines and material specs</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <h4>Production</h4>
+        <p>Precision manufacturing with quality checks at every stage</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.4s">
+        <div class="step-num">05</div>
+        <h4>Delivery</h4>
+        <p>Safe packaging and timely dispatch to your location</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Product Gallery</h2>
+      <p class="section-sub">A glimpse into our manufacturing floor and finished FRP products.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <!-- Main large card -->
+      <div class="gallery-item">
+        <div style="width:100%;height:300px;background:linear-gradient(135deg,#0d1f3c 0%,#1a3a6e 50%,#0d2a55 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:32px;">
+          <div style="font-size:4rem;">🏭</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);text-align:center;">FRP Cabinet Moulding</div>
+          <div style="font-size:0.82rem;color:var(--gray);text-align:center;">White finish structural enclosures for electrical & industrial use</div>
+        </div>
+        <div class="gallery-overlay"><span>FRP Enclosures</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="width:100%;height:300px;background:linear-gradient(135deg,#2a1a0a 0%,#5a2a0a 50%,#3a1a0a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;">
+          <div style="font-size:3.5rem;">⭕</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);text-align:center;">Circular Fibre Moulds</div>
+          <div style="font-size:0.8rem;color:var(--gray);text-align:center;">Precision ring mould sets for industrial applications</div>
+        </div>
+        <div class="gallery-overlay"><span>Ring Moulds</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="width:100%;height:240px;background:linear-gradient(135deg,#0a3a2a 0%,#1a6a4a 50%,#0a4a3a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;">
+          <div style="font-size:3rem;">🔵</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);text-align:center;">Decorative FRP Panels</div>
+          <div style="font-size:0.78rem;color:var(--gray);text-align:center;">Blue finish moulded panel with texture work</div>
+        </div>
+        <div class="gallery-overlay"><span>Decorative Panels</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="width:100%;height:240px;background:linear-gradient(135deg,#1a1a3a 0%,#3a3a6e 50%,#1a1a4a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;">
+          <div style="font-size:3rem;">🏗️</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);text-align:center;">Manufacturing Floor</div>
+          <div style="font-size:0.78rem;color:var(--gray);text-align:center;">Rooftop production facility, Gwalior</div>
+        </div>
+        <div class="gallery-overlay"><span>Production Unit</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <div style="width:100%;height:240px;background:linear-gradient(135deg,#2a0a0a 0%,#6e1a1a 50%,#4a0a0a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;">
+          <div style="font-size:3rem;">🔩</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);text-align:center;">Industrial Mould Sets</div>
+          <div style="font-size:0.78rem;color:var(--gray);text-align:center;">Heavy-duty fibre mould assemblies</div>
+        </div>
+        <div class="gallery-overlay"><span>Mould Sets</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Shivam Molders delivered our cooling tower FRP components on time and exactly to specification. The quality of fibre work is outstanding — have been ordering from them for 3 years."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <div class="testi-name">Rajesh Kumar</div>
+            <div class="testi-location">Industrial Plant Owner, Gwalior</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Best FRP manufacturer in the Gwalior region. We ordered bulk dust bins for our municipality project — excellent finish, great pricing, and professional service throughout."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AS</div>
+          <div>
+            <div class="testi-name">Arvind Sharma</div>
+            <div class="testi-location">Municipal Contractor, Bhind</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="stars">★★★★☆</div>
+        <p class="testi-text">"We needed custom fibre door frames for 200 units of our residential project. Suresh ji personally ensured quality control. Highly recommended for builders and contractors."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PJ</div>
+          <div>
+            <div class="testi-name">Pradeep Jain</div>
+            <div class="testi-location">Builder & Developer, Morena</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label reveal">Contact & Enquiry</div>
+        <h2 class="section-title reveal">Let's Discuss<br/>Your <em style="color:var(--accent);font-style:normal;">Requirements</em></h2>
+        <p class="section-sub reveal" style="margin-bottom:0">Reach out for product enquiries, bulk orders, custom moulding projects, or a free quote. We respond within 24 hours.</p>
+
+        <div class="contact-info-cards">
+          <div class="info-card reveal">
+            <div class="info-icon">👤</div>
+            <div>
+              <div class="info-card-label">Proprietor</div>
+              <div class="info-card-value">Suresh Singh Pal</div>
+            </div>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-card-label">Phone / WhatsApp</div>
+              <div class="info-card-value">
+                <a href="tel:+919827257365">+91 9827257365</a><br/>
+                <a href="tel:+919754767985">+91 9754767985</a><br/>
+                <a href="tel:+919131901595">+91 9131901595</a>
+              </div>
+            </div>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-card-label">Factory Address</div>
+              <div class="info-card-value">Near Shrital Ka Kau, Infront of Atco Anushandhan Kendra,<br/>Bhind Road, Maharajpura Town/City,<br/>Gwalior, Madhya Pradesh – 474005</div>
+            </div>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-card-label">Working Hours</div>
+              <div class="info-card-value">Mon – Sat: 9:00 AM – 7:00 PM<br/>Sunday: By Appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENQUIRY FORM -->
+      <div class="enquiry-form reveal">
+        <div class="form-title">Send an Enquiry</div>
+        <p class="form-sub">Fill in your details and we'll get back to you with a quote.</p>
+        <div id="enquiryFormContainer">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="fname" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Product / Service</label>
+            <select id="fproduct">
+              <option value="">Select product type</option>
+              <option>Door Frames & Dooms</option>
+              <option>Fibre Dust Bins</option>
+              <option>Cooling Tower Moulding</option>
+              <option>FRP Sheets & Panels</option>
+              <option>Circular & Ring Moulds</option>
+              <option>Lainging / Lining Work</option>
+              <option>Custom FRP Product</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Quantity Required</label>
+              <input type="text" id="fqty" placeholder="e.g. 50 units" />
+            </div>
+            <div class="form-group">
+              <label>City / State</label>
+              <input type="text" id="fcity" placeholder="Your city" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message / Specifications</label>
+            <textarea id="fmsg" placeholder="Describe your requirement, size, quantity, or any special specifications..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">📋 Send Enquiry</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div style="font-size:2.5rem;margin-bottom:12px;">✅</div>
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">Enquiry Sent!</div>
+          <p style="font-size:0.85rem;color:var(--gray);">Thank you for reaching out. Suresh ji will contact you within 24 hours. You can also call directly at <strong style="color:var(--accent)">+91 9827257365</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section" style="margin-top:0;padding:0;">
+      <div class="reveal" style="margin-top:60px;">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">Our Location</h2>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.4!2d78.1!3d26.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3976c5a8d9b5c5c5%3A0x0!2sMaharajpura%2C+Gwalior%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1620000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0;">
+        <div class="nav-logo-icon">SM</div>
+        <div class="nav-logo-text">
+          Shivam Molders
+          <span>FRP Products Manufacturer</span>
+        </div>
+      </div>
+      <p>Gwalior's trusted manufacturer of high-quality Fibre Reinforced Plastic (FRP) products — serving industries, builders, and contractors since over a decade.</p>
+      <div class="social-links">
+        <a href="tel:+919827257365" class="social-link" title="Call">📞</a>
+        <a href="https://wa.me/919827257365" class="social-link" title="WhatsApp">💬</a>
+        <a href="mailto:shivammolders@gmail.com" class="social-link" title="Email">✉️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Door Frames & Dooms</a></li>
+        <li><a href="#products">Fibre Dust Bins</a></li>
+        <li><a href="#products">Cooling Tower Moulds</a></li>
+        <li><a href="#products">FRP Sheets & Panels</a></li>
+        <li><a href="#products">Ring & Circular Moulds</a></li>
+        <li><a href="#products">Lainging Work</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919827257365">+91 9827257365</a></li>
+        <li><a href="tel:+919754767985">+91 9754767985</a></li>
+        <li><a href="tel:+919131901595">+91 9131901595</a></li>
+        <li><a href="#">Bhind Road, Maharajpura</a></li>
+        <li><a href="#">Gwalior, MP – 474005</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Shivam Molders. All rights reserved. | Prop. Suresh Singh Pal</span>
+    <span>FRP Products Manufacturer · Gwalior, Madhya Pradesh</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    document.getElementById('enquiryFormContainer').style.display = 'none';
+    const suc = document.getElementById('formSuccess');
+    suc.style.display = 'block';
+  }
+
+  // Mobile menu toggle (simplified)
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (!links) return;
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(10,22,40,0.98);padding:20px 5%;gap:16px;border-bottom:1px solid var(--border);z-index:999;';
+    }
+  }
+</script>
+</body>
+</html>
